@@ -1,0 +1,53 @@
+Unhandled Error:
+Traceback (most recent call last):
+  File "C:\Users\jange\Downloads\ramdas-traders\Stock_Market\venv\lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\jange\Downloads\ramdas-traders\Stock_Market\venv\lib\site-packages\starlette\middleware\cors.py", line 91, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\jange\Downloads\ramdas-traders\Stock_Market\venv\lib\site-packages\starlette\middleware\cors.py", line 146, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\jange\Downloads\ramdas-traders\Stock_Market\venv\lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\jange\Downloads\ramdas-traders\Stock_Market\venv\lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\jange\Downloads\ramdas-traders\Stock_Market\venv\lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\jange\Downloads\ramdas-traders\Stock_Market\venv\lib\site-packages\starlette\routing.py", line 762, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\jange\Downloads\ramdas-traders\Stock_Market\venv\lib\site-packages\starlette\routing.py", line 782, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\jange\Downloads\ramdas-traders\Stock_Market\venv\lib\site-packages\starlette\routing.py", line 297, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\jange\Downloads\ramdas-traders\Stock_Market\venv\lib\site-packages\starlette\routing.py", line 77, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\jange\Downloads\ramdas-traders\Stock_Market\venv\lib\site-packages\starlette\_exception_handler.py", line 64, in wrapped_app
+    raise exc
+  File "C:\Users\jange\Downloads\ramdas-traders\Stock_Market\venv\lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\jange\Downloads\ramdas-traders\Stock_Market\venv\lib\site-packages\starlette\routing.py", line 72, in app
+    response = await func(request)
+  File "C:\Users\jange\Downloads\ramdas-traders\Stock_Market\venv\lib\site-packages\fastapi\routing.py", line 299, in app
+    raise e
+  File "C:\Users\jange\Downloads\ramdas-traders\Stock_Market\venv\lib\site-packages\fastapi\routing.py", line 294, in app
+    raw_response = await run_endpoint_function(
+  File "C:\Users\jange\Downloads\ramdas-traders\Stock_Market\venv\lib\site-packages\fastapi\routing.py", line 191, in run_endpoint_function
+    return await dependant.call(**values)
+  File "C:\Users\jange\Downloads\ramdas-traders\Stock_Market\backend\stocks.py", line 80, in market_overview
+    all_stocks = await db.stocks.find(
+  File "C:\Users\jange\Downloads\ramdas-traders\Stock_Market\venv\lib\site-packages\motor\core.py", line 1683, in _to_list
+    result = get_more_result.result()
+  File "C:\Users\jange\AppData\Local\Programs\Python\Python310\lib\concurrent\futures\thread.py", line 52, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "C:\Users\jange\Downloads\ramdas-traders\Stock_Market\venv\lib\site-packages\pymongo\cursor.py", line 1155, in _refresh
+    self.__session = self.__collection.database.client._ensure_session()
+  File "C:\Users\jange\Downloads\ramdas-traders\Stock_Market\venv\lib\site-packages\pymongo\mongo_client.py", line 1823, in _ensure_session
+    return self.__start_session(True, causal_consistency=False)
+  File "C:\Users\jange\Downloads\ramdas-traders\Stock_Market\venv\lib\site-packages\pymongo\mongo_client.py", line 1766, in __start_session
+    self._topology._check_implicit_session_support()
+  File "C:\Users\jange\Downloads\ramdas-traders\Stock_Market\venv\lib\site-packages\pymongo\topology.py", line 573, in _check_implicit_session_support
+    self._check_session_support()
+  File "C:\Users\jange\Downloads\ramdas-traders\Stock_Market\venv\lib\site-packages\pymongo\topology.py", line 589, in _check_session_support
+    self._select_servers_loop(
+  File "C:\Users\jange\Downloads\ramdas-traders\Stock_Market\venv\lib\site-packages\pymongo\topology.py", line 259, in _select_servers_loop
+    raise ServerSelectionTimeoutError(
+pymongo.errors.ServerSelectionTimeoutError: ac-phxv87c-shard-00-01.2oq1xos.mongodb.net:27017: timed out (configured timeouts: socketTimeoutMS: 15000.0ms, connectTimeoutMS: 15000.0ms),ac-phxv87c-shard-00-00.2oq1xos.mongodb.net:27017: timed out (configured timeouts: socketTimeoutMS: 15000.0ms, connectTimeoutMS: 15000.0ms),ac-phxv87c-shard-00-02.2oq1xos.mongodb.net:27017: timed out (configured timeouts: socketTimeoutMS: 15000.0ms, connectTimeoutMS: 15000.0ms), Timeout: 15.0s, Topology Description: <TopologyDescription id: 69b3cbae005fe484d23829c1, topology_type: ReplicaSetNoPrimary, servers: [<ServerDescription ('ac-phxv87c-shard-00-00.2oq1xos.mongodb.net', 27017) server_type: Unknown, rtt: None, error=NetworkTimeout('ac-phxv87c-shard-00-00.2oq1xos.mongodb.net:27017: timed out (configured timeouts: socketTimeoutMS: 15000.0ms, connectTimeoutMS: 15000.0ms)')>, <ServerDescription ('ac-phxv87c-shard-00-01.2oq1xos.mongodb.net', 27017) server_type: Unknown, rtt: None, error=NetworkTimeout('ac-phxv87c-shard-00-01.2oq1xos.mongodb.net:27017: timed out (configured timeouts: socketTimeoutMS: 15000.0ms, connectTimeoutMS: 15000.0ms)')>, <ServerDescription ('ac-phxv87c-shard-00-02.2oq1xos.mongodb.net', 27017) server_type: Unknown, rtt: None, error=NetworkTimeout('ac-phxv87c-shard-00-02.2oq1xos.mongodb.net:27017: timed out (configured timeouts: socketTimeoutMS: 15000.0ms, connectTimeoutMS: 15000.0ms)')>]>

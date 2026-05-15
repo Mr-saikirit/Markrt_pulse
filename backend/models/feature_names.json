@@ -1,0 +1,1 @@
+["return_1d", "return_5d", "return_10d", "return_20d", "price_ma5_ratio", "price_ma20_ratio", "price_ma50_ratio", "price_ma200_ratio", "rsi", "macd", "macd_sig", "macd_hist", "bb_width", "bb_pos", "atr_pct", "vol_ratio", "vol_change", "body", "upper_wick", "lower_wick", "stoch_k", "stoch_d"]

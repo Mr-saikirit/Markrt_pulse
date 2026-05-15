@@ -1,0 +1,7 @@
+{
+  "trained_on": "2026-03-13T21:40:04.439308",
+  "n_stocks": 1912,
+  "n_samples": 1789315,
+  "xgb_accuracy": 56.81,
+  "lstm_accuracy": 55.76
+}

@@ -1,0 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-bg text-text-primary font-sans antialiased selection:bg-primary/30;
+    min-height: 100vh;
+  }
+  
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-surface-hover rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-border;
+  }
+}
+
+@layer components {
+  /* Modern sleek cards */
+  .card {
+    @apply bg-surface rounded-2xl border border-border p-5 shadow-sm transition-shadow hover:shadow-md;
+  }
+  
+  /* Interactive Buttons */
+  .btn-primary {
+    @apply flex items-center justify-center bg-primary hover:bg-[#00b889] text-black font-semibold py-3 px-6 rounded-xl transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:active:scale-100;
+  }
+  .btn-secondary {
+    @apply flex items-center justify-center bg-surface hover:bg-surface-hover text-text-primary border border-border font-medium py-3 px-6 rounded-xl transition-all duration-200 active:scale-95 disabled:opacity-50;
+  }
+  .btn-danger {
+    @apply flex items-center justify-center bg-sell hover:bg-[#d44e31] text-white font-semibold py-3 px-6 rounded-xl transition-all duration-200 active:scale-95 disabled:opacity-50;
+  }
+  
+  /* Inputs */
+  .input-field {
+    @apply bg-bg border border-border rounded-xl px-4 py-3 text-text-primary placeholder-text-secondary focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all w-full;
+  }
+  
+  /* Navigation Links */
+  .nav-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-text-secondary font-medium transition-all hover:bg-surface-hover hover:text-text-primary;
+  }
+  .nav-link.active {
+    @apply bg-primary-dim text-primary shadow-glow-primary;
+  }
+  
+  /* Badges */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  .badge-buy { @apply bg-buy-dim text-buy border border-buy/20; }
+  .badge-sell { @apply bg-sell-dim text-sell border border-sell/20; }
+  .badge-hold { @apply bg-hold-dim text-hold border border-hold/20; }
+}
